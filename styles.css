@@ -1,0 +1,246 @@
+/* --- Imports --- */
+/* Import a futuristic font */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;600&display=swap');
+
+/* --- Global Variables (The Neon Palette) --- */
+:root {
+    --bg-dark: #05050c;
+    --bg-panel: rgba(16, 20, 35, 0.7); /* Semi-transparent dark */
+    --neon-cyan: #00fff2;
+    --neon-pink: #ff00d4;
+    --neon-green: #39ff14;
+    --text-light: #e0e6ff;
+    --text-dim: #8a92b2;
+    
+    --glow-cyan: 0 0 10px rgba(0, 255, 242, 0.5), 0 0 20px rgba(0, 255, 242, 0.3);
+    --glow-pink: 0 0 10px rgba(255, 0, 212, 0.5), 0 0 20px rgba(255, 0, 212, 0.3);
+}
+
+body {
+    font-family: 'Rajdhani', sans-serif; /* Clean, slightly technical font for body */
+    background-color: var(--bg-dark);
+    /* A digital grid background effect */
+    background-image: 
+        linear-gradient(rgba(0, 255, 242, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 255, 242, 0.03) 1px, transparent 1px),
+        radial-gradient(circle at center, #131a3d 0%, #05050c 80%);
+    background-size: 30px 30px, 30px 30px, 100% 100%;
+    margin: 0;
+    padding: 20px;
+    color: var(--text-light);
+    min-height: 100vh;
+}
+
+/* --- Header Styles --- */
+.header {
+    text-align: center;
+    margin-bottom: 50px;
+    text-transform: uppercase;
+}
+
+.header h1 {
+    font-family: 'Orbitron', sans-serif; /* Sci-fi heading font */
+    font-size: 3rem;
+    margin-bottom: 10px;
+    color: var(--neon-cyan);
+    text-shadow: var(--glow-cyan);
+    letter-spacing: 2px;
+}
+
+.header p {
+    color: var(--neon-pink);
+    letter-spacing: 1.5px;
+    font-weight: 600;
+}
+
+/* --- Marketplace Grid --- */
+.marketplace-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* --- Futuristic Product Cards --- */
+.product-card {
+    background: var(--bg-panel);
+    /* The "Glassmorphism" effect blur */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 255, 242, 0.2);
+    border-radius: 4px; /* Sharper corners look more techy */
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Subtle glowing corner accent */
+.product-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 30%;
+    height: 2px;
+    background: var(--neon-cyan);
+    box-shadow: var(--glow-cyan);
+}
+
+.product-card:hover {
+    transform: translateY(-7px) scale(1.02);
+    border-color: var(--neon-cyan);
+    box-shadow: var(--glow-cyan), 0 15px 40px rgba(0,0,0,0.6);
+}
+
+.product-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+}
+
+.seller-info {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+}
+/* A little "online status" dot */
+.seller-info::before {
+    content: '';
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background-color: var(--neon-green);
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 5px var(--neon-green);
+}
+
+.price-container {
+    background: rgba(0,0,0,0.3);
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+    border-left: 2px solid var(--neon-pink);
+}
+
+.original-price {
+    text-decoration: line-through;
+    color: var(--neon-pink);
+    opacity: 0.7;
+    font-size: 0.9rem;
+    display: block;
+}
+
+.price {
+    color: var(--neon-cyan);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 26px;
+    font-weight: bold;
+    margin: 5px 0 0 0;
+    text-shadow: 0 0 5px rgba(0, 255, 242, 0.5);
+}
+
+.criteria-text {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin-bottom: 25px;
+    flex-grow: 1;
+    font-family: monospace; /* Looks like data code */
+    border-top: 1px dashed rgba(255,255,255,0.1);
+    padding-top: 10px;
+}
+
+/* --- Futuristic Buttons --- */
+button {
+    background-color: transparent;
+    color: var(--neon-cyan);
+    border: 2px solid var(--neon-cyan);
+    padding: 15px;
+    border-radius: 2px; /* Sharp buttons */
+    cursor: pointer;
+    font-size: 16px;
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+    width: 100%;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+/* The "fill" effect on hover */
+button::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background-color: var(--neon-cyan);
+    transition: all 0.3s ease;
+    z-index: -1;
+}
+
+button:hover {
+    color: var(--bg-dark);
+    box-shadow: var(--glow-cyan);
+    font-weight: bold;
+}
+
+button:hover::after {
+    height: 100%;
+}
+
+/* --- Notification Holograms --- */
+#notification-area {
+    position: fixed;
+    bottom: 20px; /* Moved to bottom right like system alerts */
+    right: 20px;
+    max-width: 350px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column-reverse; /* Newest at bottom */
+}
+
+.toast {
+    padding: 15px 20px;
+    margin-top: 15px;
+    background: var(--bg-panel);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--text-light);
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 1px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    animation: hologramIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-left-width: 4px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.toast.error {
+    border-left-color: var(--neon-pink);
+    box-shadow: inset 10px 0 20px -10px rgba(255, 0, 212, 0.3);
+}
+
+.toast.success {
+    border-left-color: var(--neon-green);
+    box-shadow: inset 10px 0 20px -10px rgba(57, 255, 20, 0.3);
+    color: var(--neon-green);
+}
+
+@keyframes hologramIn {
+    from { transform: translateX(50px) scale(0.8); opacity: 0; filter: blur(5px);}
+    to { transform: translateX(0) scale(1); opacity: 1; filter: blur(0);}
+}
